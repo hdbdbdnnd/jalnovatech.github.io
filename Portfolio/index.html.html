@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Alege Abd,Jalal — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <meta name="description" content="Personal portfolio showcasing projects, skills and contact information." />
+  <style>
+    p{
+      color :red;
+      text-align: center;
+    }
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --accent:yellow;
+      --glass: rgba(255, 255, 255, 0.04);
+      --radius:14px;
+      --max-w:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background:linear-gradient(180deg,var(--bg),#071025 120%);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding:40px 20px;
+      display:flex;
+      justify-content:center;
+    }
+    .site{
+      width:100%;
+      max-width:var(--max-w);
+    }
+    .header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      margin-bottom:28px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;
+    }
+    .logo{
+      width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:700;color:#071025;font-family:Playfair Display,serif;font-size:18px;box-shadow:0 6px 20px rgba(124,58,237,0.18);
+    }
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:10px;font-weight:500}
+    nav a:hover{color:#fff;background:var(--glass)}
+    .cta{background:linear-gradient(90deg,var(--accent),#06b6d4);color:#051124;padding:10px 14px;border-radius:12px;font-weight:700;text-decoration:none}
+
+    /* hero */
+    .hero{
+      display:grid;
+      grid-template-columns:1fr 420px;
+      gap:28px;
+      align-items:center;
+      margin-bottom:36px;
+    }
+    .intro{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      padding:28px;border-radius:var(--radius);
+      box-shadow:0 6px 30px rgba(2,6,23,0.6);
+    }
+    h1{margin:0;font-family:Playfair Display,serif;font-size:36px}
+    p.lead{color:var(--muted);margin-top:10px;font-size:16px}
+    .skills-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+    .chip{background:rgba(255,255,255,0.03);padding:8px 12px;border-radius:999px;font-weight:600;color:var(--muted);font-size:13px}
+
+    .profile-card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:18px;padding:22px;text-align:center;box-shadow:0 8px 30px rgba(2,6,23,0.6);
+    }
+    .avatar{
+      width:120px;height:120px;border-radius:20px;display:inline-block;background-image:linear-gradient(135deg,#334155,#475569);margin-bottom:12px;overflow:hidden;position:relative
+    }
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    .role{color:var(--muted);font-weight:600}
+    .socials{display:flex;gap:10px;justify-content:center;margin-top:12px}
+    .socials a{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;background:var(--glass);text-decoration:none;color:var(--muted);font-weight:700}
+
+    /* sections */
+    section{margin-bottom:28px}
+    .grid{display:grid;gap:18px}
+    .projects{grid-template-columns:repeat(3,1fr)}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,0.03)}
+    .project-thumb{height:140px;border-radius:10px;background:linear-gradient(135deg,#0ea5a4,#7c3aed);display:flex;align-items:center;justify-content:center;color:#021024;font-weight:800;font-size:18px;margin-bottom:12px}
+    .project-title{font-weight:700;margin:0 0 6px}
+    .project-desc{color:var(--muted);font-size:14px;margin:0}
+
+    /* skills */
+    .skills-grid{grid-template-columns:repeat(3,1fr)}
+    .skill{padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);text-align:center}
+    .skill h4{margin:6px 0 2px}
+    .skill p{color:var(--muted);font-size:13px;margin:0}
+
+    /* contact */
+    .contact-form{display:grid;gap:10px}
+    .form-row{display:flex;gap:10px}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:10px;color:#eaf3ff;font-size:14px;outline:none}
+    textarea{min-height:120px;resize:vertical}
+    .btn{display:inline-block;padding:10px 16px;border-radius:12px;background:linear-gradient(90deg,var(--accent),#06b6d4);color:#021124;text-decoration:none;font-weight:700}
+
+    footer{color:var(--muted);text-align:center;padding:16px 0;font-size:14px}
+
+    /* responsive */
+    @media (max-width:1000px){
+      .hero{grid-template-columns:1fr 320px}
+      .projects{grid-template-columns:repeat(2,1fr)}
+      .skills-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:720px){
+      body{padding:20px}
+      .hero{grid-template-columns:1fr}
+      nav{display:none}
+      .profile-card{margin-top:10px}
+      .projects{grid-template-columns:1fr}
+      .skills-grid{grid-template-columns:1fr}
+    }
+  </style>
+<link rel="icon" type="img/" href="img/pngwing.com (13).png">
+</head>
+<body>
+  <div class="site">
+    <header>
+      <div class="brand">
+        <div class="logo">AJ</div>
+        <div>
+          <div style="font-weight:700">Alege Abd,Jalal</div>
+          <div style="font-size:12px;color:var(--muted)">Web Developer • Designer</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact" class="cta">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="intro">
+          <h1>Hi — I'm <span style="color:var(--accent)">Alege Abd,Jalal</span>.</h1>
+          <p class="lead">I build delightful and accessible websites and web apps. I focus on performance, clean design, and strong user experiences. Currently open to freelance and full‑time opportunities.</p>
+          <div class="skills-list">
+            <div class="chip">HTML</div>
+            <div class="chip">CSS</div>
+            <div class="chip">JavaScript</div>
+            <div class="chip">React</div>
+            <div class="chip">UI/UX</div>
+          </div>
+          <div style="margin-top:18px;display:flex;gap:10px;align-items:center">
+            <a class="btn" href="#projects">View projects</a>
+            <a href="mailto:alegeabduljalal@gmail.com" style="color:var(--muted);text-decoration:none;padding:10px 12px;border-radius:10px;background:var(--glass)">alegeabduljalal@gmail.com</a>
+          </div>
+        </div>
+
+        <aside class="profile-card">
+          <div class="avatar">
+            <img src="img/IMG-20241224-WA0033.jpg" alt="Profile Picture">
+          </div>
+          <div style="font-weight:700">Alege Abd,Jalal</div>
+          <div class="role">Front-end Developer & Designer</div>
+          <div style="margin-top:8px;color:var(--muted);font-size:13px">Based in Lagos, Nigeria • Open to remote</div>
+
+          <div class="socials">
+            <a href="#" title="GitHub">GH</a>
+            <a href="#" title="LinkedIn">in</a>
+            <a href="#" title="Twitter">tw</a>
+          </div>
+        </aside>
+      </section>
+
+      <section id="about" class="grid">
+        <div class="card">
+          <h2 style="margin-top:0">About me</h2>
+          <p style="color:var(--muted)">I'm a web developer who loves turning ideas into interactive experiences on the web. My background is in building responsive websites, creating components with attention to accessibility, and designing simple, polished UI. I enjoy collaborating with product teams and learning new tools and techniques.</p>
+          <ul style="color:var(--muted);margin-top:12px">
+            <li>Years of experience: 2+</li>
+            <li>Looking for: freelance & remote roles</li>
+            <li>Availability: Immediately</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="projects">
+        <h2 style="margin:0 0 14px">Featured projects</h2>
+        <div class="grid projects">
+          <article class="card">
+            <div class="project-thumb">Project A</div>
+            <h3 class="project-title">E‑commerce landing</h3>
+            <p class="project-desc">Responsive product landing page with custom components and micro‑interactions. Built with HTML, CSS and vanilla JS.</p>
+          </article>
+
+          <article class="card">
+            <div class="project-thumb">Project B</div>
+            <h3 class="project-title">Portfolio CMS</h3>
+            <p class="project-desc">A lightweight portfolio CMS prototype that lets non‑tech users manage content and projects.</p>
+          </article>
+
+          <article class="card">
+            <div class="project-thumb">Project C</div>
+            <h3 class="project-title">Analytics dashboard</h3>
+            <p class="project-desc">Admin dashboard with charts and filters. Focus on clarity, performance and accessibility.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="skills">
+        <h2 style="margin:0 0 14px">Skills</h2>
+        <div class="grid skills-grid">
+          <div class="skill card">
+            <h4>Front-end</h4>
+            <p>HTML, CSS, JavaScript</p>
+          </div>
+          <div class="skill card">
+            <h4>Frameworks</h4>
+            <p>React, Next.js</p>
+          </div>
+          <div class="skill card">
+            <h4>Design</h4>
+            <p>Figma, Prototyping</p>
+          </div>
+          <div class="skill card">
+            <h4>Others</h4>
+            <p>Git, Testing, CI/CD</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2 style="margin:0 0 14px">Get in touch</h2>
+        <div class="card">
+          <form class="contact-form" action="mailto:you@example.com" method="post" enctype="text/plain">
+            <div class="form-row">
+              <input name="name" placeholder="Your name" required>
+              <input name="email" placeholder="Your email" type="email" required>
+            </div>
+            <input name="subject" placeholder="Subject">
+            <textarea name="message" placeholder="Message" required></textarea>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+            
+              <button class="btn" type="submit">Send message</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      Designed & built by Alege Abd,Jalal — © <span id="year">
+
+      </span>
+    </footer>
+  </div>
+
+  <script>
+    
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click',e=>{
+        e.preventDefault();
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+      });
+    });
+  </script>
+</body>
+</html>
